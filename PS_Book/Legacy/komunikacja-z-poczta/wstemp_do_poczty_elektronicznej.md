@@ -66,7 +66,7 @@ services:
       - "0.0.0.0:3995:3995" # POP3S (SSL/TLS)
       - "0.0.0.0:3143:3143" # IMAP
       - "0.0.0.0:3993:3993" # IMAPS (SSL/TLS)
-      - "0.0.0.0:8080:8080" # GreenMail REST API
+      - "0.0.0.0:8080:8080" # GreenMail REST_API
 
   roundcube:
     image: roundcube/roundcubemail:latest

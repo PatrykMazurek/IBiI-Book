@@ -56,7 +56,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 # tworzenie obiektu FastAPI
 app = FastAPI()
-# Tworzenie obiektu obsługiwanego przez nasze REST API 
+# Tworzenie obiektu obsługiwanego przez nasze REST_API 
 class Book(BaseModel):
     title: str
     author: str
