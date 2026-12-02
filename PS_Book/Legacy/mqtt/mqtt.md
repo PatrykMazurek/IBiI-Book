@@ -1,0 +1,3 @@
+
+
+https://www.emnify.com/blog/guide-iot-protocols?utm_term=&utm_campaign=sea-en-eur-dsa-nb-dsa_blog%7Cglossary%7Crow&utm_source=google&utm_medium=cpc&hsa_acc=2901734809&hsa_cam=18796424820&hsa_grp=141772873806&hsa_ad=699103864780&hsa_src=g&hsa_tgt=dsa-1462403292929&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=18796424820&gbraid=0AAAAApCY7ZZkK-Z1UZ21aMfLb4K-IX_4e&gclid=Cj0KCQiA2rTYBhDKARIsAG12UalYdpij4HDpkz5AI_mBi1UrpRUHEvmXei29AbczbXIe6jVCxoqNQ-0aApJWEALw_wcB

@@ -19,6 +19,10 @@
 
 * [REST API](rest-api/api-method.md) 
 
+## Bazy danych
+
+* [bazy danych](bazy_danych/bazy_danych_sqlalchemy.md)
+
 ## Zadania
 
 * [Zadania](zadania.md)
