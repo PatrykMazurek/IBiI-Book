@@ -56,5 +56,5 @@
 
 ### Lab 7 
 
-1. Korzystając z adresu [https://books.toscrape.com/](https://books.toscrape.com/) i bazując na zadaniu 2 i 3 z Lab 3 stwórz rozwiązanie, które zapisze w wybranej bazie danych książki z wybranych 6-u kategorii. W bazie zapisz tytuł, autora, opis, cenę oraz gatunek książki.
-3. Bazując na zadaniu 1 z Lab 6 zapisz odczytane informacje w dowolnej bazie danych. Przygotuj rozwiązania, które pozwolą na wyświetlenie oraz filtrowanie danych rekordów w bazie danych. 
+1. Korzystając ze strony https://books.toscrape.com/ oraz bazując na zadaniach 2 i 3 z Laboratorium 3, przygotuj rozwiązanie, które pobierze i zapisze w wybranej bazie danych książki z sześciu dowolnych kategorii. Dla każdej pozycji zapisz: tytuł, opis, cenę, gatunek oraz kod UPC.
+2. Bazując na zadaniu 1 z Laboratorium 6, zapisz odczytane informacje w dowolnej bazie danych. Następnie zaimplementuj funkcjonalność umożliwiającą wyświetlanie oraz filtrowanie zapisanych rekordów.
