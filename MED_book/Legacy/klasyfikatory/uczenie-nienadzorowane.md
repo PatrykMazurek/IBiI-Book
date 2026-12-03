@@ -216,3 +216,93 @@ plt.show()
 
 DBSCAN to skuteczna metoda wykrywania skupień o dowolnych kształtach, szczególnie w obecności szumu. Nie wymaga definiowania liczby skupień, co odróżnia go od metod takich jak KMeans Algorytm działa dobrze na danych rzeczywistych, gdzie kształty skupień mogą być nieregularne.ień.
 
+### Algorytm GMM
+
+Gaussian Mixture Model (GMM) należy do grupy probabilistycznych, generatywnych algorytmów uczenia nienadzorowanego, realizujących tzw. miękką klasteryzację (soft clustering). Ponieważ model zakłada, że dane pochodzą z rozkładów normalnych. 
+
+#### Jak działą algorytm 
+
+Algorytm GMM dopasowuje do danych mieszaniny $K$ wielowymiarowych rozkładów Gaussa, czyli takzwane miękie przypisanie. Przykładowo „Ten ruch w 85% przypomina zwykłe przeglądanie sieci, a w 15% automatyczny backup”.
+
+Wzór:
+
+$$p(x) = \sum_{k=1}^{K} \pi_k \, \mathcal{N}(x \mid \mu_k, \Sigma_k)$$
+
+Każdy z klastrów (składowa Gaussa) opisuje trzy kładowe.
+* wektor średnich ($\mu_{k}$) - gdzie znajduje się środek klastra.
+* macierz kowariancji ($\Sigma_{k}$) - Jaki kształt i rozrzut ma klaster.
+* waga ($\pi_{k}$) - Jak duży udział w całych danych ma dany klaster.
+
+Wyznaczenie środków klastrów może być wykonane na następujące sposoby:
+* K-means - domyślny sposób wyznaczenia środków
+* Losowy wybór ze zbioru - algorytm losuje K losowych punktów ze zbioru i ustawia je jako środki ($\mu_{k}$)
+* Losowe wagi - punkty otrzymują losowe prawdopodobieństwo przynależności do klastrów. 
+* K-Means++ - szybka metoda rozstawiania samych środków startowych możliwie daleko od siebie, bez uruchamiania pełnego algorytmu K-Means.
+
+Algorytm uczy się tych parametrów za pomocą pętli EM (Expectation-Maximization:
+1. Krok E(Expectation) Dla każdego punktu danych liczymy prawdopodobieństwo, że pochodzi on z danego klastra.
+2. Krok M (Maximization): Aktualizujemy środki ($\mu_{k}$), kształty ($\Sigma_{k}$) i wagi ($\pi_{k}$) klastrów, żeby jeszcze lepiej pasowały do danych.
+3. Powtarzamy kroki 1 i 2, aż parametry przestaną się zmieniać.
+
+##### Przykładowa implementacja
+```python
+import numpy as np
+from sklearn.mixture import GaussianMixture
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import FunctionTransformer, StandardScaler
+
+# 1. Generowanie syntetycznych danych treningowych (normalny ruch sieciowy)
+# Cechy: [liczba_polaczen_na_min, sredni_rozmiar_pakietu_w_bajtach]
+rng = np.random.default_rng(42)
+
+# Profil 1: Zwykły ruch biurowy (umiarkowana liczba połączeń, małe pakiety)
+office_traffic = rng.normal(loc=[25, 350], scale=[6, 80], size=(300, 2))
+
+# Profil 2: Kopie zapasowe / transfer plików (mało połączeń, duże pakiety)
+backup_traffic = rng.normal(loc=[8, 1300], scale=[2, 120], size=(200, 2))
+
+# Łączymy w zbiór treningowy i pilnujemy, aby wartości były dodatnie (wymóg dla log1p)
+X_train = np.vstack([office_traffic, backup_traffic])
+X_train = np.clip(X_train, a_min=1.0, a_max=None)
+
+# 2. Budowa Pipeline'u (przygotowanie danych + model GMM)
+# log1p niweluje skośność typową dla danych sieciowych, StandardScaler wyrównuje skale
+pipeline = Pipeline([
+    ("log_transform", FunctionTransformer(np.log1p, validate=True)),
+    ("scaler", StandardScaler()),
+    ("gmm", GaussianMixture(
+        n_components=2,          # 2 główne profile normalnego ruchu
+        covariance_type="full",  # pozwala na elipsy o dowolnym kształcie i nachyleniu
+        random_state=42
+    ))
+])
+
+# 3. Trening modelu na czystym ruchu
+pipeline.fit(X_train)
+
+# 4. Wyznaczenie progu anomalii na podstawie zbioru treningowego
+# score_samples zwraca logarytm gęstości prawdopodobieństwa (log-likelihood).
+# Im niższa wartość (bardziej ujemna), tym bardziej nietypowe zdarzenie.
+train_scores = pipeline.score_samples(X_train)
+
+# Ustawiamy próg na 1. percentylu (1% najrzadszych zachowań w treningu uznajemy za granicę)
+threshold = np.percentile(train_scores, 1)
+print(f"Wyznaczony próg anomalii (log-likelihood): {threshold:.3f}\n")
+
+# 5. Predykcja na nowych danych (inference w czasie rzeczywistym)
+X_new = np.array([
+    [22, 310],   # Normalny ruch biurowy
+    [9, 1280],   # Normalny transfer plików
+    [95, 70],    # ANOMALIA: Skanowanie portów (dużo połączeń, mikroskopijne pakiety)
+    [70, 1450],  # ANOMALIA: Eksfiltracja danych (dużo połączeń i ogromne pakiety)
+])
+
+# Obliczamy log-likelihood dla nowych sesji
+new_scores = pipeline.score_samples(X_new)
+is_anomaly = new_scores < threshold
+
+# 6. Prezentacja wyników
+for i, (sample, score, anomaly) in enumerate(zip(X_new, new_scores, is_anomaly), start=1):
+    status = "ALARM: ANOMALIA" if anomaly else "OK (Ruch normalny)"
+    print(f"Sesja #{i} {sample} -> score: {score:7.3f} | {status}")
+```

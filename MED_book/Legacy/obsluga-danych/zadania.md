@@ -244,3 +244,21 @@ df = kagglehub.load_dataset(  KaggleDatasetAdapter.PANDAS,  "mrwellsdavid/unsw-n
 
 print("First 5 records:", df.head())
 ```
+
+### Lab 9 
+
+1. Korzystając z danych `Monday-WorkingHours.pcap_ISCX.csv` wytrenuj klasyfikator GMM. Danie zawierają dużą liczbę kolumn, zredukuj liczbę wymiarów do 10 stosując: PCA, Selekcję cech oraz zaproponowane kolumny `SELECTED_FEATURES = [ "Flow Duration", "Total Fwd Packets", "Total Backward Packets", "Total Length of Fwd Packets", "Total Length of Bwd Packets", "Flow Bytes/s", "Flow Packets/s", "Flow IAT Mean", "Packet Length Mean", "Packet Length Std", ]`. Sprawdź poziom wytrenowania klasyfikatora na następujących zbiorach danych: `Tuesday-WorkingHours.pcap_ISCX.csv`, `Wednesday-workingHours.pcap_ISCX.csv`. Przygotuj metryki oceniające poziom wytrenowania modelu (Macierz pomyłek, ROC-AUC, Raport klasyfikacji). Skorzystaj ze skryptu pobierającego dane.
+
+```python
+import kagglehub
+from kagglehub import KaggleDatasetAdapter
+file_path = "Monday-WorkingHours.pcap_ISCX.csv"
+# file_path = "Tuesday-WorkingHours.pcap_ISCX.csv"
+#file_path = "Wednesday-workingHours.pcap_ISCX.csv"
+
+# Load the latest version
+df = kagglehub.load_dataset(
+  KaggleDatasetAdapter.PANDAS, "chethuhn/network-intrusion-dataset",  file_path,)
+
+print("First 5 records:", df.head())
+```
