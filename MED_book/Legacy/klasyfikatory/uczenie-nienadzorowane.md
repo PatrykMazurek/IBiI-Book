@@ -247,6 +247,9 @@ Algorytm uczy się tych parametrów za pomocą pętli EM (Expectation-Maximizati
 ##### Przykładowa implementacja
 ```python
 import numpy as np
+import pandas as pd
+from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score
+from sklearn.model_selection import train_test_split
 from sklearn.mixture import GaussianMixture
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler

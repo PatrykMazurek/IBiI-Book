@@ -35,7 +35,7 @@ Przy każdym zapytaniu możemy otrzymać odpowiedni kod, który informuje czy ap
 | 404 | Not Found             | Nie znaleziono zasobu          |
 | 429 | Too Many Requests     | Przekroczono limit żądań       |
 | 500 | Internal Server Error | Błąd po stronie serwera        |
-| 502 | Bad Gateway           | Niewłaściwe wyj scie           |
+| 502 | Bad Gateway           | Niewłaściwe wyjście            |
 | 503 | Service Unavailable   | Brak wlnych połączeń           |
 |504| Gateway Timeout       | Przekroczono czas na połącznie |
 
