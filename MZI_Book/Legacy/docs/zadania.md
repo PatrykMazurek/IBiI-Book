@@ -58,3 +58,39 @@
 
 1. Korzystając ze strony https://books.toscrape.com/ oraz bazując na zadaniach 2 i 3 z Laboratorium 3, przygotuj rozwiązanie, które pobierze i zapisze w wybranej bazie danych książki z sześciu dowolnych kategorii. Dla każdej pozycji zapisz: tytuł, opis, cenę, gatunek oraz kod UPC.
 2. Bazując na zadaniu 1 z Laboratorium 6, zapisz odczytane informacje w dowolnej bazie danych. Następnie zaimplementuj funkcjonalność umożliwiającą wyświetlanie oraz filtrowanie zapisanych rekordów.
+
+### Lab 8
+
+1. Korzystając ze zbioru `OSMI Mental Health in Tech Survey` przygotuj skrypt, który przeprowadzi walidację danych: 
+   1. Wczytaj dane i sprawdź wartość minimalną i maksymalną w kolumnę `Age`, policz ile rekordów ma wartość poniżej `18`. 
+   2. Wypisz wszystkie unikalne rekordy w kolumnie `Gender`. 
+   3. Sprawdź, ile występuje braków w pobranym zbiorze. 
+   4. Normalizuj kolumnę `Gender`, Usuń białe znaki, zamień tekst, na małe litery mapuj wartości (np. `m, male, cis male, man` → `Male`; `f, female, woman, cis female` → `Female`; pozostałe sensowne odpowiedzi → `Other`).
+   5. Kolumnę `timestamp` konwertuj na typ `datetime` (`pd.to_datetime`).
+   6. Kolumnę `Age` konwertuj na typ numeryczny.
+   7. Zdefiniuj schemat `DataFrameSchema` w bibliotece `Pandera`, który wymusza następujące reguły:
+      * `age`: liczba całkowita w przedziale `18 <= age <= 100` (bez `NaN`).
+      * `gender`: wartość wyłącznie ze zbioru {`Male`, `Female`, `Other`}.
+      * `country`: niepusty string.
+      * `treatment`: wartość wyłącznie ze zbioru {`Yes`, `No`}.
+      * `comments:` opcjonalny string (`nullable=True`), ale nie może zaczynać się od znaków `=`, `+`, `-`, `@` (ochrona przed CSV Injection).
+   8. Uruchom walidator danych w trybie `lazy-True` i zaimplementuj podział danych na:
+      * Wiersze, które przeszły reguły `clean_data`
+      * Wiersze odrzucone (na podstawie indeksów `err.failure_cases["index"]`).
+   9. Przygotuj krótki raport z informacją o liczbie przepuszczonych rekordów i odrzuconych rekordów.
+
+#### Skrypt do pobrania danych
+
+```python
+import kagglehub
+from kagglehub import KaggleDatasetAdapter
+# Set the path to the file you'd like to load
+file_path = "survey.csv"
+
+df = kagglehub.load_dataset(
+  KaggleDatasetAdapter.PANDAS,
+  "thedevastator/mental-health-in-tech-survey",
+  file_path,)
+
+print("First 5 records:", df.head())
+```
