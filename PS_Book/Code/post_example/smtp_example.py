@@ -12,7 +12,7 @@ def send_mail_with_smtp(msg:str, address_to:str):
     msg = EmailMessage()
     msg["Subject"] = "Raport wdrożeniowy – Sierpień 2026"
     msg["From"] = "servis@lab.pl"
-    msg["To"] = "admin@ps-uken.pl"
+    msg["To"] = "s178906@ps-uken.pl"
     msg.set_content(
         """Cześć,
         Wdrożenie nowej wersji przebiegło pomyślnie.
