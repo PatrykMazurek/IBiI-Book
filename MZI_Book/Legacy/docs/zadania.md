@@ -94,3 +94,17 @@ df = kagglehub.load_dataset(
 
 print("First 5 records:", df.head())
 ```
+
+### Lab 9
+
+1. Odczytaj zawartość pliku notatka ze spotkania.txt i przeprowadź anonimizację danych osobowych (z wykorzystaniem biblioteki Microsoft Presidio).
+
+   W rozwiązaniu utwórz własne reguły rozpoznawania (PatternRecognizer) dla numeru PESEL oraz numeru telefonu. Zastosuj różne strategie anonimizacji w ramach jednego wywołania anonimizatora:
+
+   * Numer telefonu: zamaskuj znakiem *, pozostawiając widoczne wyłącznie dwie pierwsze i dwie ostatnie cyfry.
+   * Numer PESEL: całkowicie usuń z tekstu.
+   * Nazwa miasta i firmy (pracodawcy): zastąp odpowiednimi etykietami <MIASTO> oraz <PRACODAWCA>.
+
+   Wynik działania skryptu wyświetl w konsoli (lub zapisz do nowego pliku notatka_zanonimizowana.txt).
+
+   **Wyzwanie dodatkowe**: Zmodyfikuj skrypt tak, aby nie dopasowywał dowolnego 11-cyfrowego ciągu znaków jako numeru PESEL, lecz weryfikował jego poprawność za pomocą sumy kontrolnej (np. nadpisując metodę validate_result).
