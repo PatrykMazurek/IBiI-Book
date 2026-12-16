@@ -22,5 +22,8 @@
 ## Formularze
 * [Walidacja danych](formularze/walidacja_danych_z_formularzy.md)
 
+## Anonimizacja danych
+* [Anonimizacja](anonimization/anonimizacja_danych.md)
+
 ## Zadania
 * [Zadania](zadania.md)

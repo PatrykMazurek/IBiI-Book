@@ -101,6 +101,8 @@ print("First 5 records:", df.head())
 
 {% file src=".gitbook/assets/notatka ze spotkania 2.txt" %}
 
+Dane do zadania są sztucznie wygenerowane
+
 1.  Odczytaj zawartość pliku notatka ze spotkania.txt i przeprowadź anonimizację danych osobowych (z wykorzystaniem biblioteki Microsoft Presidio).
 
     W rozwiązaniu utwórz własne reguły rozpoznawania (PatternRecognizer) dla numeru PESEL oraz numeru telefonu. Zastosuj różne strategie anonimizacji w ramach jednego wywołania anonimizatora:
