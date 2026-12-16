@@ -54,17 +54,17 @@
 2. Korzystając z kanałów RSS serwisu arXiv (`https://rss.arxiv.org/rss/`), stwórz aplikację, która będzie odczytywał informacje o publikacjach naukowych z wybranej kategorii tematycznej. Aby zapoznać się z dostępnymi kategoriami, skorzystaj ze strony [arXiv Category Taxonomy](https://arxiv.org/category_taxonomy). Dla każdej publikacji pobierz następujące informacje: tytuł artykułu, listę autorów, link do artykułu, identyfikator DOI (jeżeli jest dostępny). W celu pozyskania informacji o autorach oraz identyfikatorze DOI przejdź na stronę danej publikacji i wykorzystaj technikę web scrapingu. Pobrane informacje wyświetl użytkownikowi w czytelnej formie.
 3. Stwórz aplikację wspomagającą wyszukiwanie informacji, która może znaleźć zastosowanie np. w analizie otwartych źródeł informacji (OSINT). Wykorzystaj mechanizm wyszukiwania wiadomości za pośrednictwem kanałów RSS serwisu Google News. Przykładowy adres URL: `https://news.google.com/rss/search?q=sztuczna%20inteligencja%20when%3A1d&hl=pl&gl=PL&ceid=PL:pl` Przeanalizuj strukturę podanego adresu URL, a następnie zaimplementuj mechanizm jego dynamicznego generowania na podstawie parametrów wyszukiwania wprowadzonych przez użytkownika. Dla każdego wyniku wyszukiwania pobierz i wyświetl następujące informacje: tytuł artykułu, opis artykułu, link do artykułu, datę publikacji.
 
-### Lab 7 
+### Lab 7
 
 1. Korzystając ze strony https://books.toscrape.com/ oraz bazując na zadaniach 2 i 3 z Laboratorium 3, przygotuj rozwiązanie, które pobierze i zapisze w wybranej bazie danych książki z sześciu dowolnych kategorii. Dla każdej pozycji zapisz: tytuł, opis, cenę, gatunek oraz kod UPC.
 2. Bazując na zadaniu 1 z Laboratorium 6, zapisz odczytane informacje w dowolnej bazie danych. Następnie zaimplementuj funkcjonalność umożliwiającą wyświetlanie oraz filtrowanie zapisanych rekordów.
 
 ### Lab 8
 
-1. Korzystając ze zbioru `OSMI Mental Health in Tech Survey` przygotuj skrypt, który przeprowadzi walidację danych: 
-   1. Wczytaj dane i sprawdź wartość minimalną i maksymalną w kolumnę `Age`, policz ile rekordów ma wartość poniżej `18`. 
-   2. Wypisz wszystkie unikalne rekordy w kolumnie `Gender`. 
-   3. Sprawdź, ile występuje braków w pobranym zbiorze. 
+1. Korzystając ze zbioru `OSMI Mental Health in Tech Survey` przygotuj skrypt, który przeprowadzi walidację danych:
+   1. Wczytaj dane i sprawdź wartość minimalną i maksymalną w kolumnę `Age`, policz ile rekordów ma wartość poniżej `18`.
+   2. Wypisz wszystkie unikalne rekordy w kolumnie `Gender`.
+   3. Sprawdź, ile występuje braków w pobranym zbiorze.
    4. Normalizuj kolumnę `Gender`, Usuń białe znaki, zamień tekst, na małe litery mapuj wartości (np. `m, male, cis male, man` → `Male`; `f, female, woman, cis female` → `Female`; pozostałe sensowne odpowiedzi → `Other`).
    5. Kolumnę `timestamp` konwertuj na typ `datetime` (`pd.to_datetime`).
    6. Kolumnę `Age` konwertuj na typ numeryczny.
@@ -97,14 +97,18 @@ print("First 5 records:", df.head())
 
 ### Lab 9
 
-1. Odczytaj zawartość pliku notatka ze spotkania.txt i przeprowadź anonimizację danych osobowych (z wykorzystaniem biblioteki Microsoft Presidio).
+{% file src=".gitbook/assets/notatka ze spotkania.txt" %}
 
-   W rozwiązaniu utwórz własne reguły rozpoznawania (PatternRecognizer) dla numeru PESEL oraz numeru telefonu. Zastosuj różne strategie anonimizacji w ramach jednego wywołania anonimizatora:
+{% file src=".gitbook/assets/notatka ze spotkania 2.txt" %}
 
-   * Numer telefonu: zamaskuj znakiem *, pozostawiając widoczne wyłącznie dwie pierwsze i dwie ostatnie cyfry.
-   * Numer PESEL: całkowicie usuń z tekstu.
-   * Nazwa miasta i firmy (pracodawcy): zastąp odpowiednimi etykietami <MIASTO> oraz <PRACODAWCA>.
+1.  Odczytaj zawartość pliku notatka ze spotkania.txt i przeprowadź anonimizację danych osobowych (z wykorzystaniem biblioteki Microsoft Presidio).
 
-   Wynik działania skryptu wyświetl w konsoli (lub zapisz do nowego pliku notatka_zanonimizowana.txt).
+    W rozwiązaniu utwórz własne reguły rozpoznawania (PatternRecognizer) dla numeru PESEL oraz numeru telefonu. Zastosuj różne strategie anonimizacji w ramach jednego wywołania anonimizatora:
 
-   **Wyzwanie dodatkowe**: Zmodyfikuj skrypt tak, aby nie dopasowywał dowolnego 11-cyfrowego ciągu znaków jako numeru PESEL, lecz weryfikował jego poprawność za pomocą sumy kontrolnej (np. nadpisując metodę validate_result).
+    * Numer telefonu: zamaskuj znakiem \*, pozostawiając widoczne wyłącznie dwie pierwsze i dwie ostatnie cyfry.
+    * Numer PESEL: całkowicie usuń z tekstu.
+    * Nazwa miasta i firmy (pracodawcy): zastąp odpowiednimi etykietami oraz .
+
+    Wynik działania skryptu wyświetl w konsoli (lub zapisz do nowego pliku notatka\_zanonimizowana.txt).
+
+    **Wyzwanie dodatkowe**: Zmodyfikuj skrypt tak, aby nie dopasowywał dowolnego 11-cyfrowego ciągu znaków jako numeru PESEL, lecz weryfikował jego poprawność za pomocą sumy kontrolnej (np. nadpisując metodę validate\_result).
