@@ -1,5 +1,4 @@
-import pika
-
+import pika, datetime, json
 
 credential = pika.PlainCredentials("admin","zmien_to_silne_haslo")
 connection = pika.BlockingConnection(
@@ -12,9 +11,9 @@ channel = connection.channel()
 
 channel.queue_declare(queue="Test", durable=True)
 
-message = "testowa wiadomość"
+message = "wiadomość testowa"
 
-channel.basic_publish(exchange="", routing_key="Test", body=message.encode("UTF-8"),
+channel.basic_publish(exchange="", routing_key="Test", body=message,
                      properties=pika.BasicProperties(
                          delivery_mode=pika.DeliveryMode.Persistent
                      ))

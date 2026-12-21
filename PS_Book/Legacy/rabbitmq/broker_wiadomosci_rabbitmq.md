@@ -70,10 +70,10 @@ Skrypt wysyła wiadomość do kolejki `Test`. Jeżeli kolejka nie istnieje, zost
 ```python
 import pika
 
-credentials = pika.PlainCredentials("admin", "zmien_to_silne_haslo")
+credentials = pika.PlainCredentials("user", "password")
 connection = pika.BlockingConnection(
     pika.ConnectionParameters(
-        host="localhost",
+        host="localhost", # można próbować na pmazurek.ddns.net
         port=5672,
         virtual_host="/",
         credentials=credentials,
@@ -115,10 +115,10 @@ def callback(ch, method, properties, body):
     ch.basic_ack(delivery_tag=method.delivery_tag)
 
 
-credentials = pika.PlainCredentials("admin", "zmien_to_silne_haslo")
+credentials = pika.PlainCredentials("user", "password")
 connection = pika.BlockingConnection(
     pika.ConnectionParameters(
-        host="localhost",
+        host="localhost", # można próbować na pmazurek.ddns.net
         port=5672,
         virtual_host="/",
         credentials=credentials,
@@ -153,10 +153,10 @@ Poniższy kod przedstawia Publishera, który wysyła wiadomość do Exchange typ
 ```python
 import pika
 
-credentials = pika.PlainCredentials("admin", "zmien_to_silne_haslo")
+credentials = pika.PlainCredentials("user", "password")
 connection = pika.BlockingConnection(
     pika.ConnectionParameters(
-        host="localhost",
+        host="localhost", # można próbować na pmazurek.ddns.net
         port=5672,
         virtual_host="/",
         credentials=credentials,
@@ -185,10 +185,10 @@ Poniższy przykład pokazuje, jak podłączyć Subscribera, aby otrzymywał kopi
 ```python
 import pika
 
-credentials = pika.PlainCredentials("admin", "zmien_to_silne_haslo")
+credentials = pika.PlainCredentials("user", "password")
 connection = pika.BlockingConnection(
     pika.ConnectionParameters(
-        host="localhost",
+        host="localhost", # można próbować na pmazurek.ddns.net
         port=5672,
         virtual_host="/",
         credentials=credentials,
